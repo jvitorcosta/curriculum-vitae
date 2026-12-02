@@ -53,7 +53,7 @@ Variants:
 
 ## Lending ETL optimization: −34 hours landing time  (Engineer) [data-eng]
 
-Facts: critical Lending core policy datasets; reordered ETL execution, pushed filters earlier in the Scala/Spark DAG, time-based partitioning, partition tuning, removed unnecessary Spark actions; landing time cut by 34 hours; model feature freshness improved by 2 days; fresher loan-parameter features for real-time models that approve or decline loan requests.
+Facts: critical Lending core policy datasets; reordered ETL execution, pushed filters earlier in the Scala/Spark DAG, time-based partitioning, partition tuning, removed unnecessary Spark actions; landing time cut by 34 hours; model features over a day fresher (34 hours sooner); fresher loan-parameter features for real-time models that approve or decline loan requests.
 
 Variants:
 - Reduced landing time for critical Lending core policy datasets by 34 hours by reordering ETL execution, pushing filters earlier in the Scala/Spark DAG and applying time-based partitioning, improving data freshness for real-time credit models.
