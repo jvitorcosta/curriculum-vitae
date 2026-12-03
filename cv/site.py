@@ -300,7 +300,8 @@ def build_site(root: Path, profile: dict, out: Path) -> list[Path]:
     written.append(privacy)
 
     urls = ([f"{SITE_URL}/"] + [f"{SITE_URL}/projects/{s['slug']}.html" for s in studies]
-            + [f"{SITE_URL}/privacy.html"])
+            + [f"{SITE_URL}/privacy.html",
+               f"{SITE_URL}/site-privacy.html"])  # site-privacy.html is the site repo's own page (Ask Vitor)
     sitemap = out / "sitemap.xml"
     sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
