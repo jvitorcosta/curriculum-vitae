@@ -9,7 +9,7 @@ I'm an AI/ML engineer from Manaus, Brazil, with 5 years building production ML a
 - **Fraud model for Coastal Community Bank (Qubika).** A LightGBM model that cut transaction-monitoring alerts by 99.2% and raised analyst-facing precision from 1.29% to 76.4% on a 24-month backtest, plus a SHAP + LLM layer that explains every alert in plain language.
 - **Support agent at Nubank.** A LangGraph assistant over our framework's code, docs and Slack history that resolves 80% of support tickets on its own (10 → 2 a week).
 - **Gas demand forecasting (EloGroup).** Time-series work behind an ensemble forecast that helped Comgás avoid roughly R$200M in contractual fines in three months.
-- **[Car Cyberdeck](https://github.com/jvitorcosta/car-cyberdeck).** A side project: ESP32 firmware that shows my Spotify music on the car dashboard as a Pokémon battle, with a Bluetooth OBD gauge cluster.
+- **[Car Cyberdeck](https://github.com/jvitorcosta/car-cyberdeck).** A side project: ESP32 firmware and a Garmin watch app for my car, with live engine gauges over Bluetooth OBD-II, LED lights I control from the watch, and my Spotify music shown as a Pokémon battle.
 
 The full record, with every project and the numbers behind it, is in [`main/`](main/).
 

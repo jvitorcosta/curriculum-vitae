@@ -69,7 +69,7 @@ São Paulo, BR (remote) · Jun 2021 – Sep 2022
 
 ## PROJECTS
 
-- **Car Cyberdeck** (github.com/jvitorcosta/car-cyberdeck), 2026: open-source firmware for two ESP32 touchscreens and a Garmin watch app: one deck shows Spotify as a Pokémon battle with synced lyrics, the other drives the car's LED lights by touch, Siri, an Xbox pad or the watch, all over the phone hotspot. Has CI and tagged releases.
+- **Car Cyberdeck** (github.com/jvitorcosta/car-cyberdeck), 2026: open-source firmware for ESP32 touchscreens and a Garmin watch app in my car: live engine data over Bluetooth OBD-II on six gauge screens (fuel use, range), the LED lights by touch, Siri, a PS3 pad or the watch, and Spotify as a Pokémon battle with synced lyrics, all over the phone hotspot. Has CI and tagged releases.
 - **SolvedOR** (github.com/jvitorcosta/or-solver-streamlit), bachelor thesis: a Streamlit app that teaches Operations Research. Students write models in textbook notation, OR-Tools solves them, and Plotly draws the feasible region of two-variable problems. Live at solvedor.streamlit.app.
 
 ## EDUCATION
