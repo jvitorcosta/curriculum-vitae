@@ -21,7 +21,7 @@ This is my resume kept as code, in public on purpose: an example of a developer 
 
 - `main/` is the full record of experience, projects and skills, each accomplishment with its facts and the approved ways to phrase it. Every tailored resume is drawn from it, so each claim traces back to one place.
 - `resume/` is the general resume above, built with `uv run python tools/build_public_resume.py`.
-- `case-studies/` holds the write-ups published on [my site](https://jvitorcosta.github.io).
+- `cv/site.py` feeds [my site](https://jvitorcosta.github.io) with my job history; the project write-ups are its blog posts.
 - `cv/` is a small Python CLI (uv, pandoc, Typst) that scaffolds applications, tracks their status and exports ATS-friendly PDF/DOCX.
 - `examples/sample-application/` is a made-up application ("Example Labs") showing what one looks like end to end.
 - `tools/leak_scan.py` runs before every commit and reports `file:line` for anything private that slipped into a file about to be committed, PDF and DOCX included.

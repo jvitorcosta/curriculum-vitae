@@ -8,7 +8,7 @@ every file outside private/, .git, .venv, site/, for:
   (accents and spacing ignored) from private/profile.yaml
 - every applied-to company (private/applications/*/meta.yaml and private/tracker.md), except the
   employers already public on the resume and the names listed in private/leak-scan-allow.txt
-- internal-note markers (cv/markers.py) in published content: main/, case-studies/, resume/
+- internal-note markers (cv/markers.py) in published content: main/, resume/
 PDF and DOCX files are scanned through their text. Exits 1 on any hit, 0 when clean. A fresh clone
 without private/ only checks the markers, and says so.
 """
