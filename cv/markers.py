@@ -10,4 +10,4 @@ INTERNAL_MARKERS = [
     r"private/",
 ]
 # Folders whose files are published content (as opposed to code and docs, which may name private/).
-CONTENT_DIRS = ("main", "case-studies", "resume")
+CONTENT_DIRS = ("main", "resume")
