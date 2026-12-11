@@ -70,10 +70,11 @@ Variants:
 
 ## Observability and CI/CD  [platform]
 
-Facts: implemented observability frameworks; optimized CI/CD pipelines with GitHub Actions.
+Facts: implemented observability frameworks, with Prometheus and Grafana (per Vitor, 2026-12-11); optimized CI/CD pipelines with GitHub Actions.
 
 Variants:
 - Implemented observability for the team's ML services and optimized CI/CD pipelines with GitHub Actions.
+- Implemented observability for the team's ML services with Prometheus and Grafana and optimized CI/CD pipelines with GitHub Actions.
 
 ## Scala data transformation framework  (Engineer) [data-eng] [platform]
 
@@ -132,4 +133,4 @@ Facts: supported development of ML models for credit risk assessment and loan pe
 Variants:
 - Supported credit-risk and loan-performance model development, ran EDA on lending datasets, and wrote documentation and playbooks for ML workflows.
 
-**Technologies and tools:** Python, Scala, SQL, PySpark, Spark, Databricks, Streamlit, SQLite, python-pptx, boto3 (aws-wrangler), LangChain, LangGraph, OpenAI, Slack SDK, Docker, Kubernetes, MLflow, GitHub Actions, AWS S3, Cursor, GitHub Copilot
+**Technologies and tools:** Python, Scala, SQL, PySpark, Spark, Databricks, Streamlit, SQLite, python-pptx, boto3 (aws-wrangler), LangChain, LangGraph, OpenAI, Slack SDK, Docker, Kubernetes, MLflow, GitHub Actions, Prometheus, Grafana, AWS S3, Cursor, GitHub Copilot

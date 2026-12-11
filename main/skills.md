@@ -10,4 +10,4 @@
 
 ## Also used
 
-spaCy, NLTK, SQLite, PostgreSQL, Terraform, AWS (Glue, S3, SageMaker, CloudWatch), Azure ML / Data Factory / Data Lake / Synapse / Monitor, Power BI, Kubeflow, Next.js, Vercel, OpenAPI, statsmodels, Plotly, C, Unix, uv, Docker Compose, Go (beginner).
+spaCy, NLTK, SQLite, PostgreSQL, Terraform, AWS (Glue, S3, SageMaker, CloudWatch), Azure ML / Data Factory / Data Lake / Synapse / Monitor, Power BI, Kubeflow, Prometheus, Grafana, Next.js, Vercel, OpenAPI, statsmodels, Plotly, C, Unix, uv, Docker Compose, Go (beginner).
