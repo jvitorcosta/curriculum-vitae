@@ -1,6 +1,6 @@
 # Summary variants
 
-Pick one per resume and adjust a few words to the posting. Years of experience: 5 (EloGroup from June 2021 to July 2026).
+Pick one per resume and adjust a few words to the posting. Years of experience: 5 (EloGroup from June 2021 to August 2026).
 
 ## ai-engineer
 

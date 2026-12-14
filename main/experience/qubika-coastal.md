@@ -4,7 +4,7 @@ client: Coastal Community Bank (allocated)
 location: Remote
 mode: Remote, part-time contract
 start: 2026-02
-end: 2026-07
+end: 2026-08
 titles:
   - Senior AI/ML Engineer
 level: Senior

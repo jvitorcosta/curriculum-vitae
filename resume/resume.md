@@ -20,7 +20,7 @@ AI/ML engineer with 5 years shipping ML, LLM and data systems in fintech (lendin
 
 ### Qubika · Senior AI/ML Engineer (client: Coastal Community Bank, US)
 
-Remote, part-time contract · Feb 2026 – Jul 2026
+Remote, part-time contract · Feb 2026 – Aug 2026
 
 - Productionized a LightGBM fraud detection model that, on a 24-month backtest, cut transaction-monitoring alert volume by 99.2% (12.9M to 98.5K) and lifted analyst-facing precision from 1.29% to 76.4%, a 131x reduction in review burden while still surfacing 45% of confirmed fraud.
 - Took analyst load from about 538K alerts a month at 78 alerts per confirmed fraud to about 4.1K alerts a month at 1.3 alerts per confirmed fraud, a 60x efficiency gain.

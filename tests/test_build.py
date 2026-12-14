@@ -49,7 +49,7 @@ def test_build_non_ascii_survives(tmp_path):
 def test_public_resume_labels_the_overlapping_qubika_role_as_a_contract():
     # It overlapped Nubank, so the label says why up front: a part-time contract.
     text = (Path(__file__).parents[1] / "resume" / "resume.md").read_text(encoding="utf-8")
-    assert "Remote, part-time contract · Feb 2026 – Jul 2026" in text
+    assert "Remote, part-time contract · Feb 2026 – Aug 2026" in text
 
 
 GOOD_TEXT = ("Vitor Pinheiro\nManaus, AM, Brazil | +00 00 00000-0000 | vitor@example.com\n"
