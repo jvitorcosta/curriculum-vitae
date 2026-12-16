@@ -68,6 +68,7 @@ def test_blocks_false_for_no_matches():
 
 def test_cli_seen_exit_codes(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     _app(tmp_path, "Acme (Labs)", "ML Engineer", "2026-11-11", ("applied", "2026-11-11"))
     assert cli.main(["seen", "Acme Digital", "Staff Engineer"]) == 3
     out = capsys.readouterr().out
@@ -113,6 +114,7 @@ def test_apply_window_edge_plus_one(tmp_path):
 
 def test_cli_seen_unreadable_meta_is_not_all_clear(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     bad = tmp_path / "private" / "applications" / "2026-01-01-acme-eng"
     bad.mkdir(parents=True)
     (bad / "meta.yaml").write_text("company: [unclosed" + chr(10), encoding="utf-8")

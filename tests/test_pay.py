@@ -174,6 +174,7 @@ def test_private_params_win(tmp_path):
 
 def test_cli_pay_target_prints_three_contracts(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     (tmp_path / "pay.example.toml").write_text(EXAMPLE, encoding="utf-8")
     assert cli.main(["pay", "target", "14500"]) == 0
     out = capsys.readouterr()
@@ -183,6 +184,7 @@ def test_cli_pay_target_prints_three_contracts(tmp_path, monkeypatch, capsys):
 
 def test_cli_pay_pj_and_clt(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     (tmp_path / "pay.example.toml").write_text(EXAMPLE, encoding="utf-8")
     assert cli.main(["pay", "pj", "16.000,00", "--export"]) == 0
     assert "net" in capsys.readouterr().out.lower()
@@ -192,6 +194,7 @@ def test_cli_pay_pj_and_clt(tmp_path, monkeypatch, capsys):
 
 def test_cli_pay_bad_amount(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     (tmp_path / "pay.example.toml").write_text(EXAMPLE, encoding="utf-8")
     assert cli.main(["pay", "pj", "abc"]) == 1
     assert "amount" in capsys.readouterr().err.lower()
@@ -229,6 +232,7 @@ def test_parse_money_pins_valid_forms():
 
 def test_cli_pay_bad_config_value_names_key(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     (tmp_path / "pay.example.toml").write_text(EXAMPLE.replace("usd_brl = 5.0", 'usd_brl = "abc"'), encoding="utf-8")
     assert cli.main(["pay", "clt", "10000"]) == 1
     err = capsys.readouterr().err
@@ -237,6 +241,7 @@ def test_cli_pay_bad_config_value_names_key(tmp_path, monkeypatch, capsys):
 
 def test_cli_pay_bad_amount_reports_amount_not_config(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     (tmp_path / "pay.example.toml").write_text(EXAMPLE, encoding="utf-8")
     assert cli.main(["pay", "clt", "15 mil"]) == 1
     err = capsys.readouterr().err

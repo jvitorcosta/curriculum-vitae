@@ -10,6 +10,7 @@ from cv.tracker import collect, render_tracker
 
 def test_cli_rejects_bad_date(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     assert cli.main(["new", "Acme", "Engineer", "--date", "../../x"]) == 1
     assert cli.main(["new", "Acme", "Engineer", "--date", "not-a-date"]) == 1
     assert not (tmp_path / "private" / "applications").exists() or not any((tmp_path / "private" / "applications").iterdir())

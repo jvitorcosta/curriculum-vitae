@@ -154,6 +154,7 @@ ACCEPTANCE_FLAGS = ["--type", "br-startup", "--contract", "clt", "--size", "1000
 @pytest.fixture
 def cli_root(example_root, monkeypatch):
     monkeypatch.setattr(cli, "ROOT", example_root)
+    (example_root / "private").mkdir(exist_ok=True)
     return example_root
 
 
