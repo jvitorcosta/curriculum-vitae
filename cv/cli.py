@@ -31,6 +31,19 @@ def _private() -> Path:
     return ROOT / "private"
 
 
+def _private_missing(args: argparse.Namespace) -> str | None:
+    """Why a command that reads or writes personal data must not run, or None.
+
+    Without the folder they would answer from nothing: example pay figures, an empty application history.
+    """
+    if not args.needs_private or _private().is_dir():
+        return None
+    if args.command == "build" and Path(args.folder).resolve().is_relative_to((ROOT / "examples").resolve()):
+        return None
+    return (f"No private folder at {_private()}. Clone or link your private data there; "
+            "to try the repo with the example values, create it empty (mkdir private).")
+
+
 def _today() -> str:
     return datetime.date.today().isoformat()
 
@@ -416,6 +429,7 @@ def cmd_funnel(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cv")
+    parser.set_defaults(needs_private=False)
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("new", help="create an application folder")
@@ -424,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--date")
     p.add_argument("--channel", default="")
     p.add_argument("--url", default="")
-    p.set_defaults(func=cmd_new)
+    p.set_defaults(func=cmd_new, needs_private=True)
 
     p = sub.add_parser("status", help="set an application's status")
     p.add_argument("folder")
@@ -434,12 +448,12 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_status)
 
     p = sub.add_parser("tracker", help="regenerate tracker.md")
-    p.set_defaults(func=cmd_tracker)
+    p.set_defaults(func=cmd_tracker, needs_private=True)
 
     p = sub.add_parser("build", help="export resume and cover letter to PDF and DOCX")
     p.add_argument("folder")
     p.add_argument("--keywords", metavar="POSTING", help="job.md (or any text file): report which posting terms the resume text has or lacks")
-    p.set_defaults(func=cmd_build)
+    p.set_defaults(func=cmd_build, needs_private=True)
 
     p = sub.add_parser("pay", help="convert an offer to monthly net, or a target net to gross")
     pay_sub = p.add_subparsers(dest="kind", required=True)
@@ -452,13 +466,13 @@ def main(argv: list[str] | None = None) -> int:
             q.add_argument("--export", action="store_true", help="use the export Simples rate")
     q = pay_sub.add_parser("target", help="gross needed per contract for a monthly net")
     q.add_argument("amount")
-    p.set_defaults(func=cmd_pay)
+    p.set_defaults(func=cmd_pay, needs_private=True)
 
     p = sub.add_parser("ask", help="an explained salary ask from company and role signals")
     _add_signal_args(p)
     p.add_argument("--benefits", default="0", help="monthly CLT benefits in BRL added to the annualized figure")
     p.add_argument("--json", action="store_true", help="print the result as JSON")
-    p.set_defaults(func=cmd_ask)
+    p.set_defaults(func=cmd_ask, needs_private=True)
     ask_sub = p.add_subparsers(dest="ask_cmd")
     q = ask_sub.add_parser("correct", help="record the figure you would actually ask for a lead")
     q.add_argument("lead_id")
@@ -469,7 +483,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("seen", help="check whether a company was applied to recently")
     p.add_argument("company")
     p.add_argument("role", nargs="?", default="")
-    p.set_defaults(func=cmd_seen)
+    p.set_defaults(func=cmd_seen, needs_private=True)
 
     p = sub.add_parser(
         "scan",
@@ -492,12 +506,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("funnel", help="which channels, score bands and company types yield replies")
     p.add_argument("--by", choices=BY, default="channel")
     p.add_argument("--since", help="only applications dated on or after YYYY-MM-DD")
-    p.set_defaults(func=cmd_funnel)
+    p.set_defaults(func=cmd_funnel, needs_private=True)
 
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+    problem = _private_missing(args)
+    if problem:
+        print(problem, file=sys.stderr)
+        return 1
     return args.func(args)
 
 

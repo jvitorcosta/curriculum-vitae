@@ -64,6 +64,7 @@ def test_median_days_to_yield():
 
 def test_cli_funnel(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     cli.main(["new", "Acme", "Eng", "--date", "2026-01-01", "--channel", "LinkedIn"])
     cli.main(["status", str(tmp_path / "private" / "applications" / "2026-01-01-acme-eng"), "applied", "--date", "2026-01-01"])
     assert cli.main(["funnel", "--by", "channel", "--since", "2025-01-01"]) == 0
@@ -108,6 +109,7 @@ def test_score_band_edge_inputs():
 
 def test_cli_funnel_reports_unreadable_meta(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "private").mkdir(exist_ok=True)
     bad = tmp_path / "private" / "applications" / "2026-01-01-acme-eng"
     bad.mkdir(parents=True)
     (bad / "meta.yaml").write_text("company: [unclosed" + chr(10), encoding="utf-8")

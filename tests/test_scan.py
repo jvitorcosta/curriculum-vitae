@@ -188,6 +188,7 @@ def test_cli_out_writes_clean_text(tmp_path, monkeypatch):
     repo = tmp_path / "repo"
     repo.mkdir()
     monkeypatch.setattr(cli, "ROOT", repo)
+    (repo / "private").mkdir(exist_ok=True)
     src = tmp_path / "p.html"
     src.write_text(f'<p>Visible</p><div style="display:none">hidden</div>a{ZW}b', encoding="utf-8")
     out = tmp_path / "clean.txt"
@@ -200,6 +201,7 @@ def test_cli_out_inside_repo_refused(tmp_path, monkeypatch):
     repo = tmp_path / "repo"
     repo.mkdir()
     monkeypatch.setattr(cli, "ROOT", repo)
+    (repo / "private").mkdir(exist_ok=True)
     src = tmp_path / "p.txt"
     src.write_text("hello", encoding="utf-8")
     target = repo / "clean.txt"

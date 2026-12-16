@@ -26,7 +26,7 @@ This is my resume kept as code, in public on purpose: an example of a developer 
 - `examples/sample-application/` is a made-up application ("Example Labs") showing what one looks like end to end.
 - `tools/leak_scan.py` runs before every commit and reports `file:line` for anything private that slipped into a file about to be committed, PDF and DOCX included.
 
-The personal half (contact details, the applications themselves, the tracker, answers to application forms, internal notes) lives in `private/`, a separate private repo nested in this folder and ignored here. Without it, everything falls back to `profile.example.yaml` and `claims-banned.example.toml`, so a fresh clone still tests and builds.
+The personal half (contact details, the applications themselves, the tracker, answers to application forms, internal notes) lives in `private/`, a separate private repo nested in this folder and ignored here. Without it, everything falls back to `profile.example.yaml` and `claims-banned.example.toml`, so a fresh clone still tests and builds the sample application. The other commands that use personal data stop with an error when `private/` is missing, so they never answer from example values by accident; `mkdir private` to try them.
 
 Tailoring is done with Claude Code following the rules in [`CLAUDE.md`](CLAUDE.md): reword and reorder freely, but never add a metric, tool or date that isn't in `main/`.
 

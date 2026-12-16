@@ -3,7 +3,8 @@ __pycache__/
 .pytest_cache/
 .superpowers/
 *.egg-info/
-private/
+# No trailing slash: private may be a link to the private repo, not a folder.
+/private
 *.stackdump
 site/
 examples/*/out/

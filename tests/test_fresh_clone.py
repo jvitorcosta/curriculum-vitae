@@ -36,8 +36,8 @@ def test_fresh_clone_runs(tmp_path):
 
 
 def test_private_is_ignored():
-    for path in ("private/anything", "private/.git/HEAD"):
-        assert subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT).returncode == 0, path
+    # "private" itself: git cannot look beyond it when it is a link, and the name covers what is under it.
+    assert subprocess.run(["git", "check-ignore", "-q", "--no-index", "private"], cwd=ROOT).returncode == 0
 
 
 def test_sample_application_passes_claims_check():
